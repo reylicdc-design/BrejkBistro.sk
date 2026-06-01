@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brejk Bistro – Prešov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E05A1A;
+    --orange-light: #F07840;
+    --orange-pale: #FEF3EC;
+    --green: #2A5C3A;
+    --green-light: #4A8C5A;
+    --green-pale: #EAF2EC;
+    --dark: #121212;
+    --text: #1E1E1E;
+    --muted: #6B6B6B;
+    --border: #E8E8E8;
+    --bg: #F8F8F6;
+    --white: #FFFFFF;
+    --yellow: #F5C518;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(248,248,246,0.96); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Archivo Black', sans-serif; font-size: 18px; color: var(--dark); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta { background: var(--orange); color: var(--white) !important; padding: 9px 22px; border-radius: 50px; font-weight: 600 !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding-top: 68px;
+    display: grid; grid-template-columns: 1.2fr 0.8fr;
+    overflow: hidden; background: var(--dark);
+  }
+  .hero-left {
+    padding: 5rem 4rem 5rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--dark); position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 15% 85%, rgba(224,90,26,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 2rem; display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--orange); }
+  .hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(44px, 5.5vw, 76px);
+    line-height: 1.05; letter-spacing: -2px; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero-desc { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-orange { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: var(--white); padding: 14px 30px; border-radius: 50px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+  .btn-orange:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: rgba(255,255,255,0.6); padding: 14px 28px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.15); font-size: 14px; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-tag-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 7px 14px; border-radius: 50px; font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 400; }
+
+  .hero-right {
+    background: var(--orange);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 3rem; gap: 1.25rem; position: relative; overflow: hidden;
+  }
+  .hero-right::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.12) 0%, transparent 60%); pointer-events: none; }
+  .hero-big { font-size: 100px; line-height: 1; animation: bounce 3s ease-in-out infinite; z-index: 2; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .rating-card { background: var(--dark); border-radius: 16px; padding: 2rem; width: 100%; max-width: 260px; text-align: center; z-index: 2; }
+  .rating-num { font-family: 'Archivo Black', sans-serif; font-size: 52px; color: var(--white); line-height: 1; }
+  .rating-stars { color: var(--yellow); font-size: 18px; letter-spacing: 3px; margin: 6px 0; }
+  .rating-label { font-size: 12px; color: var(--muted); }
+  .open-card { background: var(--green); border-radius: 16px; padding: 1.25rem 1.5rem; width: 100%; max-width: 260px; z-index: 2; text-align: center; }
+  .open-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; margin-right: 8px; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .open-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .open-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+  /* MENU */
+  .menu { padding: 5.5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-pale); color: var(--orange); border: 1px solid rgba(224,90,26,0.2); padding: 5px 14px; border-radius: 50px; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-title { font-family: 'Archivo Black', sans-serif; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px; color: var(--dark); line-height: 1.1; margin-bottom: 0.75rem; }
+  .section-sub { font-size: 15px; font-weight: 300; color: var(--muted); margin-bottom: 3.5rem; line-height: 1.7; max-width: 500px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .menu-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2rem 1.5rem; transition: all 0.25s; }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(224,90,26,0.1); border-color: rgba(224,90,26,0.2); }
+  .menu-icon { font-size: 32px; margin-bottom: 1rem; }
+  .menu-name { font-family: 'Archivo Black', sans-serif; font-size: 18px; letter-spacing: -0.5px; color: var(--dark); margin-bottom: 0.4rem; }
+  .menu-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .menu-price { font-size: 14px; font-weight: 600; color: var(--orange); }
+
+  /* WHY */
+  .why { background: var(--green); padding: 5.5rem 2.5rem; }
+  .why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .why-left .section-chip { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.2); }
+  .why-left .section-title { color: var(--white); }
+  .why-left .section-sub { color: rgba(255,255,255,0.5); margin-bottom: 0; }
+  .why-right { display: flex; flex-direction: column; gap: 1rem; }
+  .why-item { display: flex; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 1.1rem 1.25rem; transition: all 0.2s; }
+  .why-item:hover { background: rgba(255,255,255,0.1); }
+  .why-check { font-size: 20px; flex-shrink: 0; }
+  .why-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+  .why-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* REVIEWS */
+  .reviews { padding: 5.5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 3.5rem; }
+  .review-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: all 0.2s; }
+  .review-card:hover { border-color: rgba(224,90,26,0.2); box-shadow: 0 8px 32px rgba(224,90,26,0.06); }
+  .review-stars { color: var(--yellow); font-size: 14px; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--white); font-family: 'Archivo Black', sans-serif; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .review-name { font-size: 14px; font-weight: 600; color: var(--dark); }
+
+  /* CTA */
+  .cta { background: var(--orange); padding: 5rem 2.5rem; text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: '🍳'; position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-size: 200px; opacity: 0.08; line-height: 1; pointer-events: none; }
+  .cta h2 { font-family: 'Archivo Black', sans-serif; font-size: clamp(30px, 4vw, 52px); letter-spacing: -1.5px; color: var(--white); margin-bottom: 1rem; position: relative; }
+  .cta p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; line-height: 1.7; position: relative; }
+  .btn-white { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--orange); padding: 16px 36px; border-radius: 50px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.2s; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* CONTACT */
+  .contact { padding: 5.5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 3.5rem; }
+  .contact-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 14px; }
+  .contact-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--orange-pale); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .contact-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .contact-value { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .contact-value a { color: var(--dark); text-decoration: none; }
+  .contact-value a:hover { color: var(--orange); }
+
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); background: var(--white); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; } .nav-links { gap: 1rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 1.5rem 3rem; } .hero-right { min-height: 280px; padding: 2rem 1.5rem; }
+    .menu, .reviews, .contact { padding: 4rem 1.25rem; }
+    .why { padding: 4rem 1.25rem; } .why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .cta { padding: 4rem 1.25rem; } footer { padding: 1.25rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><span>Brejk</span> Bistro</div>
+  <div class="nav-links">
+    <a href="#menu">Menu</a><a href="#recenzie">Recenzie</a><a href="#kontakt">Kontakt</a>
+    <a href="tel:+421940988985" class="nav-cta">Navštíviť</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Bistro · Prešov · 5.0 ⭐</div>
+    <h1>Najlepší<br><span>štart dňa.</span></h1>
+    <p class="hero-desc">Brejk Bistro v Prešove — miesto kde každé ráno začína správne. Skvelé jedlo, výborné nápoje a priateľská obsluha, ktorá vás urobí šťastnými.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-orange">Zobraziť menu</a>
+      <a href="tel:+421940988985" class="btn-ghost">📞 Zavolať</a>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag-pill">☕ Raňajky</span>
+      <span class="hero-tag-pill">🍳 Obedy</span>
+      <span class="hero-tag-pill">🌙 Večere</span>
+      <span class="hero-tag-pill">5.0 ⭐</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-big">🍳</div>
+    <div class="rating-card">
+      <div class="rating-num">5.0</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-label">23 overených recenzií</div>
+    </div>
+    <div class="open-card">
+      <div class="open-title"><span class="open-dot"></span>Otvorené denne</div>
+      <div class="open-sub">Po–Štvr: 7:30–21:00 · Pia–So: 7:30–22:30</div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-chip">Čo ponúkame</div>
+  <h2 class="section-title">Menu pre každú<br>chuť a náladu</h2>
+  <p class="section-sub">Čerstvé suroviny, domáce recepty a starostlivosť o každý detail — od rána do večera.</p>
+  <div class="menu-grid">
+    <div class="menu-card"><div class="menu-icon">☕</div><div class="menu-name">Káva & nápoje</div><div class="menu-desc">Výborná káva, čerstvé džúsy a limonády — dokonalý štart dňa.</div><div class="menu-price">od 2 €</div></div>
+    <div class="menu-card"><div class="menu-icon">🍳</div><div class="menu-name">Raňajky</div><div class="menu-desc">Klasické aj moderné raňajky — vajíčka, toasty, granola a ďalšie špeciality.</div><div class="menu-price">od 5 €</div></div>
+    <div class="menu-card"><div class="menu-icon">🥗</div><div class="menu-name">Obedy</div><div class="menu-desc">Denné menu, šaláty, polievky — rýchlo, chutne a za rozumnú cenu.</div><div class="menu-price">od 7 €</div></div>
+    <div class="menu-card"><div class="menu-icon">🍝</div><div class="menu-name">Večere</div><div class="menu-desc">Pasta, mäsové jedlá, sezónne špeciality — večera na celý večer.</div><div class="menu-price">od 9 €</div></div>
+    <div class="menu-card"><div class="menu-icon">🍺</div><div class="menu-name">Pivo & nápoje</div><div class="menu-desc">Čerstvé pivo, víno a koktaily — perfektné ku každému jedlu.</div><div class="menu-price">od 2.5 €</div></div>
+    <div class="menu-card"><div class="menu-icon">🎂</div><div class="menu-name">Dezerty</div><div class="menu-desc">Domáce koláče a dezerty — sladký záver každej návštevy.</div><div class="menu-price">od 3 €</div></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="why-inner">
+    <div class="why-left">
+      <div class="section-chip">Prečo Brejk</div>
+      <h2 class="section-title" style="color:white">Miesto kde<br>sa cítite dobre</h2>
+      <p class="section-sub">Skvelé jedlo, priateľská obsluha a atmosféra ktorá vás pozýva zostať dlhšie.</p>
+    </div>
+    <div class="why-right">
+      <div class="why-item"><div class="why-check">✅</div><div><div class="why-title">Čerstvé suroviny každý deň</div><div class="why-desc">Varíme z čerstvých ingrediencií — žiadne kompromisy v kvalite.</div></div></div>
+      <div class="why-item"><div class="why-check">✅</div><div><div class="why-title">Priateľská obsluha</div><div class="why-desc">Milý tím ktorý sa o vás postará s úsmevom od prvej minúty.</div></div></div>
+      <div class="why-item"><div class="why-check">✅</div><div><div class="why-title">Skvelá atmosféra</div><div class="why-desc">Krásny interiér kde sa budete cítiť ako doma — ideálne na stretnutia.</div></div></div>
+      <div class="why-item"><div class="why-check">✅</div><div><div class="why-title">Otvorené denne</div><div class="why-desc">Od raňajok až po večerné posedenie — sme tu pre vás každý deň.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="recenzie">
+  <div class="section-chip">Recenzie</div>
+  <h2 class="section-title">Čo hovoria hostia</h2>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Príjemné prostredie. Skvelé jedlo. Skvelé nápoje. Priateľská obsluha. Určite sa vrátime pravidelne. Ďakujeme, robíte to skvele!</div><div class="review-author"><div class="review-avatar">M</div><div><div class="review-name">Martin K.</div></div></div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">10/10. Úžasná atmosféra, priateľská obsluha a top jedlo. Krásny priestor, chutné jedlo, skvelý servis. Určite prídem znova a znova.</div><div class="review-author"><div class="review-avatar">L</div><div><div class="review-name">Lucia H.</div></div></div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">Krásny priestor, výborné jedlo, skvelý servis. Ideálne na rýchle raňajky, pomalý obed alebo večerné posedenie. Určite sa vrátime. Ďakujeme, ste skvelí!</div><div class="review-author"><div class="review-avatar">Z</div><div><div class="review-name">Zuzana N.</div></div></div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Príďte na skvelé jedlo!</h2>
+  <p>Volgogradská 13b, Prešov · Otvorené denne od 7:30</p>
+  <a href="tel:+421940988985" class="btn-white">🍳 +421 940 988 985</a>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="section-chip">Kontakt</div>
+  <h2 class="section-title">Kde nás nájdete</h2>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="contact-icon">📍</div><div><div class="contact-label">Adresa</div><div class="contact-value">Volgogradská 13b<br>080 01 Prešov</div></div></div>
+    <div class="contact-card"><div class="contact-icon">📞</div><div><div class="contact-label">Telefón</div><div class="contact-value"><a href="tel:+421940988985">+421 940 988 985</a></div></div></div>
+    <div class="contact-card"><div class="contact-icon">🕐</div><div><div class="contact-label">Otváracie hodiny</div><div class="contact-value">Po–Štvr 7:30–21<br>Pia–So 7:30–22:30</div></div></div>
+    <div class="contact-card"><div class="contact-icon">⭐</div><div><div class="contact-label">Hodnotenie</div><div class="contact-value">5.0 · 23 recenzií</div></div></div>
+  </div>
+</section>
+<footer>
+  <span>© 2025 Brejk Bistro · Volgogradská 13b, Prešov</span>
+  <span><a href="tel:+421940988985" style="color:inherit">+421 940 988 985</a></span>
+</footer>
+</body>
+</html>
